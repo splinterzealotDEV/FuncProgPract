@@ -1,8 +1,6 @@
 import Models.Producto;
 
-import java.util.Arrays;
-import java.util.List;
-import java.util.Scanner;
+import java.util.*;
 import java.util.stream.Collectors;
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
@@ -38,7 +36,11 @@ public class Main {
         System.out.println("___________________________");
         Double suma=productos.parallelStream().filter(p->p.getCategoria().equals("lácteos")).mapToDouble(Producto::getPrecio).sum();
         System.out.println("El total de los productos de la categoria lácteos es: "+suma);
+        System.out.println("___________________________");
+    productos.parallelStream().min(Comparator.comparing(Producto::getPrecio)).ifPresent(p-> System.out.println("el mas barato es: "+p.getPrecio()));
 
+    Map<String,List <Producto>> grupos = productos.parallelStream().collect(Collectors.groupingBy(Producto::getCategoria));
+        System.out.println(grupos);
 
 
     }
